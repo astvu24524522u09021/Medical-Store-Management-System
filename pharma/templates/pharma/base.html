@@ -1,0 +1,45 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Medical Store{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'pharma/css/style.css' %}">
+</head>
+
+<body>
+
+<div class="d-flex">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar text-white p-3">
+        <h3 class="text-white">Medical Store Management System</h3>
+
+        <a class="menu-item" href="/">Dashboard</a>
+
+        <hr class="border-light">
+
+        <a class="menu-item" href="/dealers/">Dealers</a>
+        <a class="menu-item" href="/products/">Products</a>
+        <a class="menu-item" href="/employees/">Employees</a>
+        <a class="menu-item" href="/customers/">Customers</a>
+        <a class="menu-item" href="/purchases/">Purchases</a>
+
+        <a class="menu-item" href="{% url 'logout' %}">Logout</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content-area p-4 flex-grow-1">
+        {% block content %}
+        {% endblock %}
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'pharma/js/main.js' %}"></script>
+
+</body>
+</html>

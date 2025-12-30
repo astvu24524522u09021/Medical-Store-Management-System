@@ -1,0 +1,45 @@
+{% extends 'pharma/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center mt-5">
+    <div class="card p-4 shadow-lg" style="width: 600px; border-radius: 15px;">
+
+        <h2 class="text-center mb-4">Add / Edit Product</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" name="name" class="form-control" value="{{ form.instance.name }}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Dealer</label>
+                {{ form.dealer }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input type="number" name="price" class="form-control" value="{{ form.instance.price }}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Quantity</label>
+                <input type="number" name="quantity" class="form-control" value="{{ form.instance.quantity }}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="4">{{ form.instance.description }}</textarea>
+            </div>
+
+            <button class="btn btn-success w-100">Save</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

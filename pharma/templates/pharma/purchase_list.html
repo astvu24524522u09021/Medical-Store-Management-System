@@ -1,0 +1,50 @@
+{% extends 'pharma/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Products</h2>
+
+<a href="{% url 'product_create' %}" class="btn btn-primary mb-4">Add Product</a>
+
+<div class="container">
+    <div class="card shadow-lg p-4" style="border-radius: 15px;">
+
+        <table class="table table-bordered table-striped text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Dealer</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in products %}
+                <tr>
+                    <td>{{ p.name }}</td>
+                    <td>{{ p.dealer }}</td>
+                    <td>{{ p.price }}</td>
+                    <td>{{ p.quantity }}</td>
+                    <td>{{ p.description }}</td>
+                    <td>
+                        <a href="{% url 'product_update' p.id %}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{% url 'product_delete' p.id %}"
+                           onclick="return confirm('Are you sure?')" 
+                           class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-muted">No products available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'pharma/base.html' %}
+
+{% block title %}Dealers{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-3">Dealer List</h2>
+
+<a href="/dealer/add/" class="btn btn-primary mb-3">Add Dealer</a>
+
+<table class="table table-bordered table-striped shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th style="width: 150px;">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for d in dealers %}
+        <tr>
+            <td>{{ d.name }}</td>
+            <td>{{ d.phone }}</td>
+            <td>{{ d.address }}</td>
+            <td>
+                <a href="/dealer/edit/{{ d.id }}/" class="btn btn-sm btn-warning">Edit</a>
+                <a href="/dealer/delete/{{ d.id }}/" class="btn btn-sm btn-danger"
+                   onclick="return confirm('Are you sure?');">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center">No dealers found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

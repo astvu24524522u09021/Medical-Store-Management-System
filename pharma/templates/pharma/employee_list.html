@@ -1,0 +1,46 @@
+{% extends 'pharma/base.html' %}
+
+{% block title %}Employee List{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-3">Employee List</h2>
+
+<a href="/employee/add/" class="btn btn-primary mb-3">Add Employee</a>
+
+<table class="table table-bordered table-striped shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th style="width: 150px;">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for e in employees %}
+        <tr>
+            <td>{{ e.name }}</td>
+            <td>{{ e.phone }}</td>
+            <td>{{ e.role }}</td>
+
+            <td>
+                <a href="/employee/edit/{{ e.id }}/" class="btn btn-warning btn-sm">Edit</a>
+
+                <a href="/employee/delete/{{ e.id }}/" 
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Are you sure?');">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center">No employees found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

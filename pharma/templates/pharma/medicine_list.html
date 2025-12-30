@@ -1,0 +1,47 @@
+{% extends 'pharma/base.html' %}
+
+{% block title %}Medicine List{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-3">Medicine List</h2>
+
+<a href="/medicine/add/" class="btn btn-primary mb-3">Add Medicine</a>
+
+<table class="table table-bordered table-striped shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Dealer</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th style="width: 150px;">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for m in medicines %}
+        <tr>
+            <td>{{ m.name }}</td>
+            <td>{{ m.dealer.name }}</td>
+            <td>{{ m.price }}</td>
+            <td>{{ m.quantity }}</td>
+
+            <td>
+                <a href="/medicine/edit/{{ m.id }}/" class="btn btn-warning btn-sm">Edit</a>
+                <a href="/medicine/delete/{{ m.id }}/"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Are you sure?');">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No medicines found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'pharma/base.html' %}
+
+{% block title %}Customer List{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-3">Customer List</h2>
+
+<a href="/customer/add/" class="btn btn-primary mb-3">Add Customer</a>
+
+<table class="table table-bordered table-striped shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th style="width: 150px;">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for c in customer_list %}
+        <tr>
+            <td>{{ c.name }}</td>
+            <td>{{ c.phone }}</td>
+
+            <td>
+                <a href="/customer/edit/{{ c.id }}/" class="btn btn-warning btn-sm">Edit</a>
+
+                <a href="/customer/delete/{{ c.id }}/"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Are you sure?');">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" class="text-center">No customers found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

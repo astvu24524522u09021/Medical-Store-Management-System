@@ -1,0 +1,49 @@
+{% extends 'pharma/base.html' %}
+
+{% block title %}Medicine Form{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4 d-flex justify-content-center">
+    <div class="card shadow-lg p-5" style="max-width: 700px; width: 100%;">
+
+        <h2 class="text-center mb-4">Medicine Form</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label">Name:</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <!-- Dealer -->
+            <div class="mb-3">
+                <label class="form-label">Dealer:</label>
+                {{ form.dealer }}
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+                <label class="form-label">Price:</label>
+                <input type="number" name="price" class="form-control" required>
+            </div>
+
+            <!-- Quantity -->
+            <div class="mb-3">
+                <label class="form-label">Quantity:</label>
+                <input type="number" name="quantity" class="form-control" required>
+            </div>
+
+            <!-- Buttons -->
+            <div class="mt-4 d-flex gap-3">
+                <button type="submit" class="btn btn-success px-4">Save</button>
+                <a href="/medicines/" class="btn btn-secondary px-4">Cancel</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

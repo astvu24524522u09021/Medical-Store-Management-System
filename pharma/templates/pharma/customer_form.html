@@ -1,0 +1,44 @@
+{% extends 'pharma/base.html' %}
+
+{% block title %}Customer Form{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4 d-flex justify-content-center">
+    <div class="card shadow-lg p-5" style="max-width: 700px; width: 100%;">
+
+        <h2 class="text-center mb-4">Customer Form</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label">Name:</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+                <label class="form-label">Phone:</label>
+                <input type="text" name="phone" class="form-control" required>
+            </div>
+
+            <!-- Address -->
+            <div class="mb-3">
+                <label class="form-label">Address:</label>
+                <textarea name="address" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <!-- Buttons -->
+            <div class="mt-4 d-flex gap-3">
+                <button type="submit" class="btn btn-success px-4">Save</button>
+                <a href="/customers/" class="btn btn-secondary px-4">Cancel</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
